@@ -1,38 +1,23 @@
 # Owner content checklist — Exclusive Chillas
 
-Everything the owner needs to supply lives in **one file**:
-[`src/lib/owner-content.ts`](src/lib/owner-content.ts). Until a detail is filled
-in, the site shows clean fallback wording (for example "Ask for price" or
-"Call or WhatsApp to confirm hours") — nothing is invented. Fill in, then rebuild.
+Everything the owner can change lives in **one file**:
+[`src/lib/owner-content.ts`](src/lib/owner-content.ts). Edit, then rebuild.
 
-## Already verified (from the venue's Facebook page and public listings)
-- Phone / WhatsApp **+27 64 960 4854**, email **exclusivechillas@gmail.com**
-- Address text: Nesengani Royal Street & D4 Road, Avhatondwi Village, Vyeboom (Vuwani), Venda
-- Wheelchair access (listed on the map profile)
-- Sunday Service live mix recorded at the venue (Trust Your Ears)
+## Already live in the preview (from the venue's Google Maps profile, Facebook page and printed menu card)
+- **Photos:** real venue and food photos in `public/images/` (hero, bar, aerial, rooftop deck, 4 food shots) and a real share image (`public/og.jpg`, built from the night exterior photo).
+- **Opening hours** (Google Maps): Mon–Wed 09:00–21:00, Thu–Fri 09:00–00:00, Sat–Sun 06:00–00:00. They drive the open/closed badge and the Google structured data.
+- **Menu and prices:** every legible item on the printed menu card (main meals, meat lovers platters, burgers, sandwiches, salads, sauces).
+- **Contact:** Google Maps primary phone +27 79 775 3675 (Call), +27 64 960 4854 (WhatsApp and Facebook), exclusivechillas@gmail.com.
+- **Details:** 4.4 ★ from 108 Google reviews, price range R200–R700 per person, 45K Facebook followers, restaurant / lounge / shisanyama, dine-in and takeaway, on-site car wash, wheelchair access.
 
-## 1. Brand and photos
-- [ ] **Logo** — put it in `public/brand/` and set `LOGO`. Shown in the header.
-- [ ] **Real photos** — put them in `public/photos/` and set `PHOTOS.hero`, `room`, `board`, `floor`, `road` and any extras in `GALLERY`. Empty slots are left out of the page. The earlier AI-generated images were moved to `design-stand-ins/` (not deployed) because they show a building that is not the real venue.
-- [ ] **Share image** — replace `public/og.jpg` (1200×630) with a real photo or logo card.
+## Still needed from the owner
+- [ ] **Logo file** (vector or high-res PNG) — save in `public/brand/` and set `LOGO`.
+- [ ] **Confirm current menu prices** — the menu card photo may be out of date. Drinks and cocktails are not on the card, so none are listed.
+- [ ] **Preferred primary booking number** — decide whether "Call" should use +27 79 775 3675 or +27 64 960 4854 (`phoneDisplay` / `phoneTel` vs `phoneWaDisplay` / `phoneWaTel` in `BUSINESS`).
+- [ ] **Confirm or remove the Ghetto Party event** (26 Dec 2026, 18:00, tickets R70–R250) in `NEXT_EVENT` — it came from a public ticketing page, not the venue.
+- [ ] **Real guest reviews** to feature (with permission) in `REVIEWS`.
+- [ ] **Google Place ID** (`ChIJ…`) in `BUSINESS.googlePlaceId` for a direct "Leave a Google review" link, and verified **coordinates** in `BUSINESS.geo`.
+- [ ] **Better photos (optional):** originals of the photos in `public/images/`, and a photo of the venue's own signage (see note below).
+- [ ] **Own domain:** update `BUSINESS.publicUrl` **and** `url` in `src/lib/og/site.json`, then `npm run build` (regenerates `robots.txt` and `sitemap.xml`). The `grok.me` host adds an `x-robots-tag: noindex` header that disappears on the owner's own domain.
 
-## 2. Menu and prices
-- [ ] Confirm the **dish list** in `MENU` (the current names are a draft, not confirmed by the venue).
-- [ ] Set each `price` in rand. Items without one show "Ask for price" (WhatsApp enquiry).
-
-## 3. Opening hours
-- [ ] Fill Monday–Sunday in `HOURS` as `"HH:MM–HH:MM"` (an end time earlier than the start means "after midnight"), or `"Closed"`. None of the earlier hours could be verified, so all days currently say "Call or WhatsApp to confirm hours". The open/closed badge and Google structured data switch on automatically once hours are filled.
-- [ ] Booking time slots in `BOOKING_TIMES`.
-
-## 4. Events
-- [ ] Confirm or hide **Ghetto Party (26 Dec 2026, 18:00, tickets R70–R250)** in `NEXT_EVENT` — taken from a public ticketing page, not from the venue.
-
-## 5. Reviews and Google
-- [ ] Real guest reviews (with permission) in `REVIEWS`.
-- [ ] **Google Place ID** (`ChIJ…`) in `BUSINESS.googlePlaceId` for a direct review link.
-- [ ] Verified **coordinates** in `BUSINESS.geo` (a third-party site lists about -23.1317, 30.4033; confirm on Google Maps before using).
-- [ ] Confirm the Google rating / reviews to show (Facebook shows "76% recommend, 10 reviews").
-
-## 6. Domain and going live
-- [ ] Owner's domain: update `BUSINESS.publicUrl` **and** `url` in `src/lib/og/site.json`, then `npm run build` (regenerates `robots.txt` and `sitemap.xml`).
-- [ ] The `grok.me` host adds an `x-robots-tag: noindex` header that this repo cannot remove; it disappears on the owner's own domain.
+> Note: a street-sign photo collected from Google Maps read "Mchana's Take Away" (a different business), so it was **not** used.

@@ -36,13 +36,21 @@ const schema = {
   description: house.line,
   url: `${house.publicUrl}/`,
   image: `${house.publicUrl}/og.jpg`,
-  telephone: house.phoneTel,
+  telephone: [house.phoneTel, house.phoneWaTel],
+  priceRange: house.priceRange,
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: house.rating,
+    reviewCount: house.ratingCount,
+    bestRating: "5",
+  },
   email: house.email,
   hasMap: house.maps,
   address: {
     "@type": "PostalAddress",
     streetAddress: `${house.streets}, ${house.village}`,
     addressLocality: house.locality,
+    postalCode: house.postalCode,
     addressRegion: house.regionName,
     addressCountry: house.country,
   },
@@ -72,7 +80,7 @@ export function HousePage() {
   const [solid, setSolid] = useState(false);
   const [openNav, setOpenNav] = useState(false);
   const [status, setStatus] = useState(() => houseStatus());
-  const [group, setGroup] = useState<MenuGroup>("fire");
+  const [group, setGroup] = useState<MenuGroup>("mains");
   const [photo, setPhoto] = useState<number | null>(null);
   const [request, setRequest] = useState<TableRequest | null>(null);
   const [form, setForm] = useState<TableRequest>({
@@ -235,7 +243,8 @@ export function HousePage() {
               <span className="display-soft">Chillas</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-paper/90">
-              Restaurant and deep-house venue on Nesengani Royal Street, Vyeboom.
+              Restaurant, lounge and shisanyama on Nesengani Royal Street, Vyeboom. Dine in or take
+              away.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#reserve" className="btn btn-clay">
@@ -261,6 +270,14 @@ export function HousePage() {
               >
                 {house.phoneDisplay}
               </a>
+              <a
+                href={house.maps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-paper/40 underline-offset-4"
+              >
+                ★ {house.rating} · {house.ratingCount} Google reviews
+              </a>
             </p>
           </div>
         </section>
@@ -268,11 +285,18 @@ export function HousePage() {
         <section className="border-b border-line">
           <div className="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-3">
             {[
-              ["Dine-in", "Sit down for a meal at the restaurant."],
+              ["Dine-in & takeaway", `${house.type}. ${house.priceRange}.`],
               ["The floor", "Deep house nights and live Sunday Service sets."],
-              FACILITIES.wheelchairAccess
-                ? ["Access", "Wheelchair access listed. Call if you need the table close."]
-                : ["Reserve", "Call or WhatsApp to hold a table."],
+              [
+                "On site",
+                [
+                  FACILITIES.wheelchairAccess ? "Wheelchair access." : "",
+                  FACILITIES.carWash ? "Car wash." : "",
+                  "Call if you need a table close.",
+                ]
+                  .filter(Boolean)
+                  .join(" "),
+              ],
             ].map(([title, copy]) => (
               <p key={title}>
                 <span className="block font-medium">{title}</span>
@@ -318,10 +342,10 @@ export function HousePage() {
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-[0.9fr_1.1fr] md:py-28">
             <div className="md:sticky md:top-28 md:self-start">
               <p className="kicker text-clay">The kitchen</p>
-              <h2 className="headline mt-3">Fire first. Plates after.</h2>
+              <h2 className="headline mt-3">Come for a meal. Stay for a drink.</h2>
               <p className="mt-5 text-ink-soft">
-                A sample of what the kitchen serves. Message on WhatsApp to confirm what is on today
-                and what it costs, especially before a long drive.
+                Prices from the house menu card. Message on WhatsApp to confirm what is on today,
+                especially before a long drive.
               </p>
               {PHOTOS.board ? (
                 <img
@@ -355,7 +379,9 @@ export function HousePage() {
                   <li key={dish.name} className="flex items-start justify-between gap-6 py-5">
                     <div>
                       <p className="font-medium">{dish.name}</p>
-                      <p className="mt-1 text-sm text-stone">{dish.detail}</p>
+                      {dish.detail ? (
+                        <p className="mt-1 text-sm text-stone">{dish.detail}</p>
+                      ) : null}
                     </div>
                     {formatPrice(dish.price) ? (
                       <p className="font-display text-2xl tabular-nums tracking-tight">
@@ -443,9 +469,9 @@ export function HousePage() {
                 <h2 className="headline mt-3">Around the house.</h2>
               </div>
             </div>
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-3 sm:grid-cols-3">
               {pictures.map((picture, index) => (
-                <li key={picture.src} className={index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}>
+                <li key={picture.src}>
                   <button
                     type="button"
                     className="group block w-full text-left"
@@ -454,6 +480,7 @@ export function HousePage() {
                     <img
                       src={picture.src}
                       alt={picture.alt}
+                      loading="lazy"
                       className="aspect-4/3 w-full rounded-card object-cover"
                     />
                     <span className="mt-2 block text-sm text-stone">{picture.caption}</span>
@@ -464,13 +491,27 @@ export function HousePage() {
           </section>
         ) : null}
 
-        {REVIEWS.length > 0 ? (
-          <section
-            id="reviews"
-            className="mx-auto max-w-6xl px-5 py-20 md:py-28"
-            aria-label="Guest reviews"
-          >
-            <p className="kicker text-clay">Guests say</p>
+        <section
+          id="reviews"
+          className="mx-auto max-w-6xl px-5 py-20 md:py-28"
+          aria-label="Google rating"
+        >
+          <p className="kicker text-clay">On Google</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
+            <h2 className="headline">
+              {house.rating} ★
+              <span className="display-soft block text-2xl sm:text-3xl">
+                from {house.ratingCount} Google reviews
+              </span>
+            </h2>
+            <a href={REVIEW_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
+              Leave a Google review
+            </a>
+          </div>
+          <p className="mt-4 text-sm text-stone">
+            {house.facebookFollowers} people follow Exclusive Chillas on Facebook.
+          </p>
+          {REVIEWS.length > 0 ? (
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
               {REVIEWS.map((review) => (
                 <li
@@ -482,16 +523,8 @@ export function HousePage() {
                 </li>
               ))}
             </ul>
-            <a
-              href={REVIEW_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ink mt-8"
-            >
-              Leave a Google review
-            </a>
-          </section>
-        ) : null}
+          ) : null}
+        </section>
 
         <section id="visit" className="scroll-mt-24 border-t border-line">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:py-28">
@@ -512,8 +545,7 @@ export function HousePage() {
                 <Clock3 className="mt-1 size-5 shrink-0" aria-hidden />
                 <span>
                   {status ? `${status.label}. ` : ""}
-                  Call or WhatsApp {house.phoneDisplay} to confirm hours, especially for live
-                  nights.
+                  Hours can change on event nights, so call to confirm if you are travelling far.
                 </span>
               </p>
               <ul className="mt-8 divide-y divide-line">
@@ -530,7 +562,15 @@ export function HousePage() {
                   <ArrowUpRight className="size-4" />
                 </a>
                 <a href={`tel:${house.phoneTel}`} className="btn btn-ink">
-                  {house.phoneDisplay}
+                  Call {house.phoneDisplay}
+                </a>
+                <a
+                  href={whatsappText("Hi Exclusive Chillas — I would like to ask about a table.")}
+                  className="btn btn-ink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp {house.phoneWaDisplay}
                 </a>
               </div>
               {PHOTOS.road ? (
@@ -554,8 +594,8 @@ export function HousePage() {
               <p className="kicker text-clay">Reserve</p>
               <h2 className="headline mt-3">Hold a table. The house confirms.</h2>
               <p className="mt-4 text-ink-soft">
-                This writes a note on your phone and opens WhatsApp to {house.phoneDisplay}. Nothing
-                is booked until they reply.
+                This writes a note on your phone and opens WhatsApp to {house.phoneWaDisplay}.
+                Nothing is booked until they reply.
               </p>
               <form className="mt-8 grid gap-3" onSubmit={submit}>
                 <div className="grid grid-cols-2 gap-2" role="group" aria-label="Request type">
@@ -711,6 +751,8 @@ export function HousePage() {
           </div>
           <p className="text-sm text-paper/70">
             <a href={`tel:${house.phoneTel}`}>{house.phoneDisplay}</a>
+            <br />
+            <a href={`tel:${house.phoneWaTel}`}>{house.phoneWaDisplay}</a> (WhatsApp)
             <br />
             <a href={`mailto:${house.email}`}>{house.email}</a>
             <br />

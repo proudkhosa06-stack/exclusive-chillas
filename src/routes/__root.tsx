@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Exclusive Chillas is a restaurant and deep-house venue on Nesengani Royal Street, Avhatondwi Village, Vyeboom (Vuwani), Venda. Call or WhatsApp +27 64 960 4854.",
+          "Exclusive Chillas is a restaurant, lounge and shisanyama (dine-in and takeaway) on Nesengani Royal Street, Avhatondwi Village, Vyeboom (Vuwani). Rated 4.4 on Google. Call +27 79 775 3675 or WhatsApp +27 64 960 4854.",
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#141210" },
