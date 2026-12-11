@@ -25,10 +25,6 @@ import {
   renderBrandedWebManifest,
 } from "../../scripts/grok-pwa-shared.mjs";
 
-// Opulence is its own brand: never show the platform "Created with Grok / Remix"
-// bar. An explicit VITE_GROK_EXTENSIONS=1 in the host environment still wins.
-process.env.VITE_GROK_EXTENSIONS ??= "0";
-
 interface GrokPwaEvent {
   url: URL;
   req: { method: string; headers: Headers };
