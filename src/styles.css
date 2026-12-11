@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #141210;
+  --color-ink-soft: #2c2622;
+  --color-paper: #f4efe6;
+  --color-paper-deep: #e8e0d2;
+  --color-clay: #c4532a;
+  --color-clay-deep: #9a3f1d;
+  --color-stone: #8a8175;
+  --color-line: #d8d0c4;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --tracking-kicker: 0.22em;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-paper);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-clay);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 13vw, 8.25rem);
+    font-weight: 620;
+    letter-spacing: -0.04em;
+    line-height: 0.88;
+  }
+
+  .headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 620;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .display-soft {
+    display: block;
+    font-style: italic;
+    font-weight: 520;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      to top,
+      var(--color-ink) 0%,
+      color-mix(in oklab, var(--color-ink) 62%, transparent) 38%,
+      color-mix(in oklab, var(--color-ink) 30%, transparent) 100%
+    );
+  }
+
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-kicker);
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding-inline: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-clay {
+    background: var(--color-clay);
+    color: var(--color-paper);
+  }
+
+  .btn-clay:hover {
+    background: var(--color-clay-deep);
+  }
+
+  .btn-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .btn-paper:hover {
+    background: var(--color-paper-deep);
+  }
+
+  .btn-line {
+    border: 1px solid color-mix(in oklab, var(--color-paper) 55%, transparent);
+    color: var(--color-paper);
+    background: transparent;
+  }
+
+  .btn-line:hover {
+    background: color-mix(in oklab, var(--color-paper) 12%, transparent);
+  }
+
+  .btn-ink {
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    background: transparent;
+  }
+
+  .btn-ink:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .field {
+    display: flex;
+    min-height: 3rem;
+    width: 100%;
+    align-items: center;
+    border-radius: 0.85rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding-inline: 0.9rem;
+    color: var(--color-ink);
+    font: inherit;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-clay);
+  }
+
+  textarea.field {
+    min-height: 6.5rem;
+    align-items: flex-start;
+    padding-block: 0.75rem;
+    resize: vertical;
+  }
+
+  .lightbox-img {
+    max-height: 80svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn {
+    transition: none;
+  }
+}
