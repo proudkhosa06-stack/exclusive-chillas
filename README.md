@@ -4,7 +4,7 @@ Website for Exclusive Chillas, the restaurant and deep-house house on Nesengani 
 
 Dine-in on the veranda, Sunday Service on the floor, and a table request that opens WhatsApp to the house (`+27 64 960 4854`).
 
-The kitchen list, hours, and contact details live in `src/data/house.ts`. Change them there when the fire or the nights change.
+Menu, prices, hours, photos, logo, events, reviews, domain and contact details all live in `src/lib/owner-content.ts`. See `OWNER_CONTENT_CHECKLIST.md` for what the owner still needs to supply. `npm run build` regenerates `robots.txt` and `sitemap.xml` from `src/lib/og/site.json`.
 
 ```bash
 npm install

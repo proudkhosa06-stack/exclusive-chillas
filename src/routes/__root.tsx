@@ -1,9 +1,10 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { BUSINESS } from "@/lib/owner-content";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Exclusive Chillas";
+const APP_NAME = BUSINESS.name;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -14,12 +15,14 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Exclusive Chillas is a restaurant and deep-house house on Nesengani Royal Street, Vyeboom, Venda. Dine in, then stay for the floor.",
+          "Exclusive Chillas is a restaurant, lounge and shisanyama (dine-in and takeaway) on Nesengani Royal Street, Avhatondwi Village, Vyeboom (Vuwani). Rated 4.4 on Google. Call +27 79 775 3675 or WhatsApp +27 64 960 4854.",
       },
+      { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#141210" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "canonical", href: `${BUSINESS.publicUrl}/` },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
